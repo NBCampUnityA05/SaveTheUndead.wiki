@@ -328,3 +328,67 @@ public class Potion : Bullet
 
 ```
 </details>
+
+---
+
+# ✔️ Burst
+**🎇 Managed by 김광수**
+
+- 폭발 효과를 구현하는 기능을 담당합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - Update()
+    - time 필드의 값을 Time.deltaTime만큼 감소시킵니다.
+    - 만약 time 필드의 값이 0보다 작으면, Burst 오브젝트를 제거합니다.
+  
+  - OnTriggerEnter2D()
+     - collision.GetComponentInParent() 함수를 사용하여 충돌한 오브젝트의 Bullet, Player, Enemy 중 하나의 인스턴스를 가져옵니다.
+     - 만약 해당 오브젝트가 존재하면, 해당 오브젝트의 TakeDamage() 메서드를 호출하여 데미지를 입힙니다.
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>Burst.cs</summary>
+
+```cs
+using UnityEngine;
+
+public class Burst : MonoBehaviour
+{
+    float time = 1f;    
+    private void Update()
+    {
+        time -= Time.deltaTime;
+        if (time < 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Bullet bullet = collision.GetComponentInParent<Bullet>();
+        Player player = collision.GetComponentInParent<Player>();
+        Enemy enemy = collision.GetComponentInParent<Enemy>();
+        if (bullet != null)
+        {
+            bullet.TakeDamage();
+        }
+        else if (player != null)
+        {
+            player.TakeDamage();
+        }
+        else if(enemy != null)
+        {
+            enemy.TakeDamage();
+        }
+    }
+  
+}
+
+
+```
+</details>
