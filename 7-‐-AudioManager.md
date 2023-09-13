@@ -144,3 +144,75 @@ public class AudioManager : MonoBehaviour
 
 ```
 </details>
+
+--- 
+# ✔️ ContorlVolumeSlider
+**🎇 Managed by 문현우**
+
+- 볼륨을 조절하는 기능을 담당합니다. 
+
+## 📜 Code Summary
+
+<details>
+
+  - Start()
+    - 볼륨 설정 및 볼륨 슬라이더의 값 변경 이벤트 리스너 등록하는 메서드입니다.
+  
+  - ChangeVolume(float volume)
+    - 볼륨 아이콘 업데이트 및 BGM과 효과음 볼륨 설정을 담당하는 메서드입니다.
+  
+  - UpdateVolumeIcon(float volume)
+    - 볼륨에 따라 볼륨 아이콘 설정하는 메서드입니다.
+</details>
+
+## 💻 Code
+<details>
+<summary>ContorlVolumeSlider.cs</summary>
+
+```cs
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ContorlVolumeSlider : MonoBehaviour
+{
+    public Slider volumeSlider;
+    public Image volumeIcon;
+    public Sprite[] volumeSprites;
+
+    private void Start()
+    {
+        volumeSlider.value = AudioManager.instance.bgmVolume;
+        volumeSlider.onValueChanged.AddListener(ChangeVolume);
+        UpdateVolumeIcon(AudioManager.instance.bgmVolume);
+    }
+
+    public void ChangeVolume(float volume)
+    {
+        UpdateVolumeIcon(volume);
+        AudioManager.instance.SetVolume(volume, volume);
+    }
+
+
+    private void UpdateVolumeIcon(float volume)
+    {
+        if (volume == 0)
+        {
+            volumeIcon.sprite = volumeSprites[0];
+        }
+        else if (volume <= 0.3f)
+        {
+            volumeIcon.sprite = volumeSprites[1];
+        }
+        else if(volume <= 0.7f)
+        {
+            volumeIcon.sprite = volumeSprites[2]; 
+        }
+        else
+        {
+            volumeIcon.sprite = volumeSprites[3];
+        }
+    }
+}
+
+```
+</details>
