@@ -286,7 +286,7 @@ public class EnemyBullet : Bullet
 
 ---
 
-# ✔️ EnemyBullet
+# ✔️ Potion
 **🎇 Managed by 김광수**
 
 - Bullet 클래스를 상속합니다.
