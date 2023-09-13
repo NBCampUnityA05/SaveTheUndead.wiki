@@ -283,3 +283,48 @@ public class EnemyBullet : Bullet
 
 ```
 </details>
+
+---
+
+# ✔️ EnemyBullet
+**🎇 Managed by 김광수**
+
+- Bullet 클래스를 상속합니다.
+- Potion은 플레이어에게 체력을 회복시켜주는 아이템입니다. 플레이어가 Potion을 획득하면, TakePotion() 메서드가 호출되어 플레이어의 체력이 회복됩니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - OnTriggerEnter2D()
+    - EnemyBullet이 다른 Collider2D 객체와 충돌할 때 호출됩니다.
+    - 충돌하는 객체가 Player인지 확인합니다. 
+    - 만약 Player라면, AttackCharacter() 메서드를 호출하여 Player를 공격하고,
+    - Player.TakePotion() 메서드를 호출하여 Player에게 포션을 사용합니다.
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>Potion.cs</summary>
+
+```cs
+using UnityEngine;
+
+public class Potion : Bullet
+{
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        Player player = collision.GetComponentInParent<Player>();
+        if (player != null)
+        {
+            AttackCharacter();
+            player.TakePotion();
+        }
+    }
+
+}
+
+
+```
+</details>
