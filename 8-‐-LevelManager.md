@@ -64,3 +64,66 @@ public class LevelManager : MonoBehaviour
 
 ```
 </details>
+
+---
+
+# ✔️ Level
+**🎇 Managed by 김광수**
+
+-  몬스터의 이동을 처리하는 기능을 담당합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - Start()
+    -   nextSpeedIncreaseTime 필드의 값을 Time.time + speedIncreaseInterval로 설정합니다.
+  
+  -  Update()
+    - 만약 target이 존재하면, 몬스터를 target의 방향으로 moveSpeed * Time.deltaTime만큼 이동시킵니다.
+    - 만약 Time.time이 nextSpeedIncreaseTime보다 크거나 같으면,
+    - moveSpeed를 speedIncreaseAmount만큼 증가시키고,
+    - nextSpeedIncreaseTime를 Time.time + speedIncreaseInterval로 설정합니다.
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>Level.cs</summary>
+
+```cs
+using UnityEngine;
+
+public class Level : MonoBehaviour
+{
+    public Transform target;
+    public float moveSpeed = 2.0f;
+    public float speedIncreaseInterval = 1.0f;
+    public float speedIncreaseAmount = 10.0f;
+
+    private float nextSpeedIncreaseTime;
+
+    void Start()
+    {
+        nextSpeedIncreaseTime = Time.time + speedIncreaseInterval;
+    }
+
+    void Update()
+    {
+        Debug.Log("몬스터 이동 속도: " + moveSpeed);
+        if (target != null)
+        {
+            Vector3 direction = (target.position - transform.position).normalized;
+            transform.Translate(direction * moveSpeed * Time.deltaTime);
+
+            if (Time.time >= nextSpeedIncreaseTime)
+            {
+                moveSpeed += speedIncreaseAmount;
+                nextSpeedIncreaseTime = Time.time + speedIncreaseInterval;
+            }
+        }
+    }
+}
+
+```
+</details>
