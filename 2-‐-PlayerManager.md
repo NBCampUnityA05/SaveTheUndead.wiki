@@ -341,3 +341,73 @@ interface ICharacter
 
 ```
 </details>
+
+---
+
+
+# ✔️TopDownAimRotation
+**🎇 Managed by 이성권**
+
+- 캐릭터의 조준을 구현을 담당합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - Awake()
+    - OnAim()에 대한 리스너를 등록합니다.
+  
+  - Start(0
+    - OnAIm() 메서드를 호출하여 캐릭터를 조준합니다. 
+  
+  - _controller
+    - 캐릭터의 이동과 조준을 처리하는 컴포넌트입니다.
+  
+  - OnAim()
+    - 캐릭터가 조준할 때 호출되는 메서드입니다. 캐릭터를 새로운 조준 방향으로 회전합니다.
+  
+  - RotatePlayer()
+    - 캐릭터를 새로운 조준 방향으로 회전하는 메서드입니다. 캐릭터의 SpriteRenderer 컴포넌트의 FlipX 속성을 사용하여 캐릭터를 수평으로 뒤집습니다. 
+  
+</details>
+
+
+## 💻 Code
+<details>
+<summary>TopDownAimRotation.cs</summary>
+
+```cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TopDownAimRotation : MonoBehaviour
+{
+    private TopDownCharacterController _controller;
+
+    private void Awake()
+    {
+        _controller = GetComponent<TopDownCharacterController>();
+
+    }
+
+    void Start()
+    {
+        _controller.OnLookEvent += OnAim;   
+    }
+
+    public void OnAim(Vector2 newAimDirection)
+    {
+        RotatePlayer(newAimDirection);
+    }
+    private void RotatePlayer(Vector2 direction)
+    {
+        float rotZ = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        gameObject.GetComponentInChildren<SpriteRenderer>().flipX = Mathf.Abs(rotZ) > 90f;
+    }
+
+  
+}
+
+```
+</details>
