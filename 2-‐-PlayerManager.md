@@ -67,6 +67,7 @@ public class PlayerManager : MonoBehaviour
 ---
 
 # ✔️ Player
+**🎇 Managed by 김광수**
 - 플레이어 캐릭터를 정의하며, 캐릭터의 체력, 이동 속도, 공격 및 피해 관련 동작을 다룹니다.
 
 ## 📜 Code Summary
@@ -172,6 +173,7 @@ public class Player : MonoBehaviour, ICharacter
 --- 
 
 # ✔️ Enemy
+**🎇 Managed by 김광수**
 - 플레이어를 향해 이동하고, 공격하는 적을 구현합니다.
 
 ## 📜 Code Summary
@@ -308,6 +310,7 @@ public class Enemy : MonoBehaviour, ICharacter
 
 
 # ✔️ Interface ICharacter
+**🎇 Managed by 김광수**
 - ICharacter 인터페이스는 게임 캐릭터의 기본적인 동작을 정의하는 인터페이스입니다.
 - ICharacter 인터페이스는 게임 캐릭터를 구현하는 데 사용할 수 있습니다. 
 - 이 인터페이스를 구현하는 클래스는 AttackCharacter() 메서드를 사용하여 캐릭터를 공격하고, TakeDamage() 메서드를 사용하여 캐릭터가 피해를 받았을 때 처리할 수 있습니다.
