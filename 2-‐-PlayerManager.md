@@ -303,3 +303,38 @@ public class Enemy : MonoBehaviour, ICharacter
 
 ```
 </details>
+
+---
+
+
+# ✔️ Interface ICharacter
+- ICharacter 인터페이스는 게임 캐릭터의 기본적인 동작을 정의하는 인터페이스입니다.
+- ICharacter 인터페이스는 게임 캐릭터를 구현하는 데 사용할 수 있습니다. 
+- 이 인터페이스를 구현하는 클래스는 AttackCharacter() 메서드를 사용하여 캐릭터를 공격하고, TakeDamage() 메서드를 사용하여 캐릭터가 피해를 받았을 때 처리할 수 있습니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - AttackCharacter()
+    - 캐릭터를 공격합니다.
+  
+- TakeDamage()
+  - 캐릭터가 피해를 받습니다.
+  
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>ICharacter</summary>
+
+```cs
+interface ICharacter
+{
+    void AttackCharacter();
+    void TakeDamage();
+}
+
+```
+</details>
