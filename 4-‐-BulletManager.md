@@ -94,7 +94,7 @@ public class BulletManager : MonoBehaviour
 
 ## 💻 Code
 <details>
-<summary>Bomb.cs</summary>
+<summary>Bullet.cs</summary>
 
 ```cs
 using UnityEngine;
