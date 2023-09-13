@@ -168,3 +168,138 @@ public class Player : MonoBehaviour, ICharacter
 
 ```
 </details>
+
+--- 
+
+# ✔️ Enemy
+- 플레이어를 향해 이동하고, 공격하는 적을 구현합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - AttackCharacter()
+    - 적을 공격합니다. 대기시간이 끝났는지 확인합니다.
+    - 만약 대기시간이 끝났다면, 플레이어에게 탄환을 발사합니다. 이후 다시 대기시간을 설정합니다.
+  
+- RotateEnemyToPalyer()
+  - 적이 플레이를 바라보도록 회전하는 메서드입니다.
+  - 플레이어와 적의 방향 벡터를 계산하여 적을 회전시킵니다.
+ 
+- FlipXEnemy()
+  - 적이 왼쪽을 바라보고 있다면, 수평으로 뒤집습니다. 
+  - 적의 몸체, 팔 스프라이트를 뒤집습니다.
+  
+- TakeDamage()
+  - 적이 플레이어 공격의 피해를 받습니다.
+  - 적을 게임에서 제거하고 게임 오브젝트를 파괴합니다.
+  
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>Player.cs</summary>
+
+```cs
+using UnityEngine;
+
+public class Enemy : MonoBehaviour, ICharacter
+{
+    float remainCoolTime = 0f;
+    float COOL_TIME = 4.5f;
+    Vector3 moveDirection = Vector3.right;
+    [SerializeField] private SpriteRenderer body;
+    [SerializeField] private SpriteRenderer left;
+    [SerializeField] private SpriteRenderer right;
+    [SerializeField] private Transform spawnBullet;
+
+    Vector3 leftPos = Vector3.zero;
+    Vector3 rightPos = Vector3.zero;
+    bool isFlip = false;
+
+    private void Start()
+    {
+        leftPos = left.transform.position;
+        rightPos = right.transform.position;
+    }
+
+    private void Update()
+    {
+        remainCoolTime -= Time.deltaTime;
+        if (remainCoolTime <= 0f) AttackCharacter();
+    }
+
+    private void FixedUpdate()
+    {
+        RotateEnemyToPlayer();
+    }
+
+    public void AttackCharacter()
+    {
+        int rate = Random.Range(0, 100);
+        BulletType type;
+        float speed;
+        if (rate >= 98)
+        {
+            type = BulletType.Bomb;
+            speed = Random.Range(3.5f, 4.5f);
+        }
+        else if(rate >= 95)
+        {
+            type = BulletType.Potion;
+            speed = Random.Range(3.5f, 4.5f);
+        }
+        else
+        {
+            type = BulletType.Enemy;
+            speed = Random.Range(0.5f, 2f);
+        }
+
+        BulletManager.Instance.ShotBullet(type, spawnBullet.position, speed);
+        remainCoolTime = COOL_TIME;
+    }
+
+    private void RotateEnemyToPlayer()
+    {
+        moveDirection = (PlayerManager.Instance.player.transform.position - transform.position).normalized;
+        float rotZ = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
+        FlipXEnemy(Mathf.Abs(rotZ) > 90);
+    }    
+
+    private void FlipXEnemy(bool result)
+    {
+        if (isFlip != result)
+        {
+            body.flipX = result;
+            left.flipX = result;
+            right.flipX = result;
+
+            if (result == true)
+            {    
+                left.transform.position = rightPos;
+                right.transform.position = leftPos;
+                right.transform.rotation = Quaternion.Euler(0, 0, 45f);
+                isFlip = true;
+            }
+            else
+            {
+                left.transform.position = leftPos;
+                right.transform.position = rightPos;
+                right.transform.rotation = Quaternion.Euler(0, 0, -45f);
+                isFlip = false;
+            }
+            
+        }
+        
+    }
+
+    public void TakeDamage() 
+    {
+        EnemyManager.Instance.Enemies.Remove(this);
+        Destroy(gameObject);
+    }
+}
+
+```
+</details>
