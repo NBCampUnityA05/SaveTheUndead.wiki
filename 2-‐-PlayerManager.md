@@ -21,7 +21,7 @@
 </details>
 
 
-## 💻 code
+## 💻 Code
 <details>
 <summary>PlayerManager.cs</summary>
 
