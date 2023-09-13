@@ -5,6 +5,8 @@
 
 ## 📜 Code Summary
 <details>
+
+
 - PlayerType Enum
   - 플레이어의 유형을 정의하는 열거형입니다.
   - 각 플레이어를 대표하는 상수 값을 가지고 있습니다.
