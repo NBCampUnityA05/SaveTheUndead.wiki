@@ -104,7 +104,7 @@ public class PlayerManager : MonoBehaviour
 
 ## 💻 Code
 <details>
-<summary>Class Program</summary>
+<summary>Player.cs</summary>
 
 ```cs
 using UnityEngine;
