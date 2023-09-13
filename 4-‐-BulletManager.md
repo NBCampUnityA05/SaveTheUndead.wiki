@@ -55,7 +55,9 @@ public class BulletManager : MonoBehaviour
 
 ```
 </details>
+
 ---
+
 # ✔️ Bullet
 **🎇 Managed by 김광수**
 
@@ -153,6 +155,7 @@ public class Bullet : MonoBehaviour,ICharacter
 
 ```
 </details>
+
 --- 
 
 # ✔️ Bomb
