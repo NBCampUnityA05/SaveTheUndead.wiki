@@ -1,7 +1,7 @@
 # 📌 EnemyManger
 **🎇 Managed by 김광수**
 
-- 적을 관리하는 기능을 담당합니다.
+- 맵에 적을 스폰하는 기능을 담당합니다.
 
 ## 📜 Code Summary
 
