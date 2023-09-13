@@ -411,3 +411,80 @@ public class TopDownAimRotation : MonoBehaviour
 
 ```
 </details>
+
+---
+
+
+# ✔️TopDownMovement
+**🎇 Managed by 이성권**
+
+- 캐릭터의 이동을 담당합니다. 
+
+## 📜 Code Summary
+
+<details>
+
+  - Awake()
+    - Rigidbody2D 컴포넌트를 검색합니다.
+  
+  - Start(
+    - _controller.OnMoveEvent 리스너를 등록합니다.
+  
+  - Move()
+    - 캐릭터의 이동 방향을 설정하는 메서드입니다. 
+    -  _movementDirection 변수에 캐릭터의 이동 방향을 설정합니다.
+  
+  - ApplyMovment()
+    - 캐릭터를 이동시키는 메서드입니다. 
+    - _movementDirection 변수에 따라 캐릭터의 Rigidbody2D 컴포넌트의 velocity 속성을 설정합니다.
+</details>
+
+
+## 💻 Code
+<details>
+<summary>TopDownMovement.cs</summary>
+
+```cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TopDownMovement : MonoBehaviour
+{
+    private TopDownCharacterController _controller;
+
+    private Vector2 _movementDirection = Vector2.zero;
+    private Rigidbody2D _rigidbody;
+
+    private void Awake()
+    {
+        _controller = GetComponent<TopDownCharacterController>();
+        _rigidbody = GetComponent<Rigidbody2D>();
+    }    
+
+    private void Start()
+    {
+     
+        _controller.OnMoveEvent += Move;
+    }
+
+    private void FixedUpdate()
+    {
+        ApplyMovment(_movementDirection);
+    }
+
+    private void Move(Vector2 direction)
+    {
+        _movementDirection = direction;
+    }
+
+    private void ApplyMovment(Vector2 direction)
+    {
+        direction = direction * 5;
+
+        _rigidbody.velocity = direction;
+    }
+}
+
+```
+</details>
