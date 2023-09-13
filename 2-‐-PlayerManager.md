@@ -66,10 +66,10 @@ public class PlayerManager : MonoBehaviour
 
 
 
-## ✔️ Player
+# ✔️ Player
 - 플레이어 캐릭터를 정의하며, 캐릭터의 체력, 이동 속도, 공격 및 피해 관련 동작을 다룹니다.
 
-### 📜 Code Summary
+## 📜 Code Summary
 
 <details>
 
@@ -102,7 +102,7 @@ public class PlayerManager : MonoBehaviour
 </details>
 
 
-### 💻 Code
+## 💻 Code
 <details>
 <summary>Class Program</summary>
 
