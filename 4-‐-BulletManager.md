@@ -55,7 +55,104 @@ public class BulletManager : MonoBehaviour
 
 ```
 </details>
+---
+# ✔️ Bullet
+**🎇 Managed by 김광수**
 
+- Bullet 클래스는 ICharacter 인터페이스를 구현합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - Start()
+    -  Bullet의 이동 방향을 Player의 위치로 설정하는 메서드입니다.
+  
+  - FixedUpdate()
+    - Bullet의 물리적 업데이트를 처리합니다. Bullet의 이동 시킵니다.
+  
+  - Update()
+    - Bullet이 화면 밖으로 나갈 경우 Bullet을 제거합니다.
+  
+  - RotateBullet(Vector3 pos) 
+    - Bullet의 이동 방향을 pos로 설정합니다.
+  
+  - MoveBullet()
+    - Bullet을 moveDirection 방향으로 Speed만큼 이동시킵니다.
+  
+  - CheckOutScreen()
+    - Bullet이 화면 밖으로 나갔는지 여부를 확인합니다. 만약 화면 밖으로 나갔다면, Bullet을 제거합니다.
+  
+  - AttackCharacter()
+    - Bullet이 캐릭터를 공격합니다. 이 메서드에서는 Bullet을 제거합니다.
+  
+  - TakeDamage()
+    - Bullet을 제거합니다. 
+</details>
+
+## 💻 Code
+<details>
+<summary>Bomb.cs</summary>
+
+```cs
+using UnityEngine;
+
+public class Bullet : MonoBehaviour,ICharacter
+{
+    [SerializeField] protected Rigidbody2D rb2D;
+    protected Vector3 moveDirection = Vector3.zero;
+    public float speed;
+
+    protected virtual void Start()
+    {
+        RotateBullet(PlayerManager.Instance.player.transform.position);
+    }
+    protected void FixedUpdate()
+    {
+        MoveBullet();
+    }
+
+    protected void Update()
+    {
+        CheckOutScreen();
+    }
+    protected void RotateBullet(Vector3 pos)
+    {
+        moveDirection = (pos - transform.position).normalized;
+
+        float rotZ = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg + Random.Range(-80f, 80f);
+        moveDirection = Quaternion.AngleAxis(rotZ, Vector3.up) * moveDirection;
+
+        transform.rotation = Quaternion.Euler(0, 0, rotZ);
+    }
+
+    protected void MoveBullet()
+    {
+        rb2D.velocity = moveDirection * speed ;
+    }
+    protected void CheckOutScreen()
+    {
+        Vector3 screenPos = BulletManager.Instance.mainCamera.WorldToViewportPoint(transform.position);
+
+        if (screenPos.x > 1 || screenPos.x < 0 || screenPos.y > 1 || screenPos.y < 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+    public virtual void AttackCharacter()
+    {
+        Destroy(gameObject);
+    }
+    public virtual void TakeDamage()
+    {
+        Destroy(gameObject);
+    }
+
+    
+}
+
+```
+</details>
 --- 
 
 # ✔️ Bomb
