@@ -113,3 +113,56 @@ public class CharacterInfoBtn : MonoBehaviour
 
 ```
 </details>
+
+--- 
+
+# ✔️ StartGameBtn
+**🎇 Managed by 문현우**
+
+- 게임을 시작하는 버튼을 관리하는 기능을 담당합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - ReceiveCharacterIndex(int characterIndex)
+    - characterIndex 인자로 전달받은 값을 selectedCharacterIndex 필드에 저장합니다.
+  
+  - StartGame()
+    - 먼저 selectedCharacterIndex 필드의 값이 -1이 아닌지 확인합니다.
+    - 만약 -1이 아니라면, PlayerPrefs에 selectedCharacterIndex 필드의 값을 저장합니다.
+  
+    - MainScene 씬을 로드합니다.
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>StartGameBtn.cs</summary>
+
+```cs
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class StartGameBtn : MonoBehaviour
+{
+    private int selectedCharacterIndex = -1;
+    public void ReceiveCharacterIndex(int characterIndex)
+    {
+        selectedCharacterIndex = characterIndex;
+    }
+
+    public void StartGame()
+    {
+        if (selectedCharacterIndex != -1)
+        {
+            PlayerPrefs.SetInt("SelectedCharacterIndex", selectedCharacterIndex);
+            PlayerPrefs.Save();
+            SceneManager.LoadScene("MainScene");
+        }
+    }
+}
+
+
+```
+</details>
