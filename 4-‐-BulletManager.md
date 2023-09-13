@@ -241,3 +241,45 @@ public class Bomb : Bullet
 
 ```
 </details>
+
+---
+
+# ✔️ EnemyBullet
+**🎇 Managed by 김광수**
+
+- Bullet 클래스를 상속합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - OnTriggerEnter2D()
+    - EnemyBullet이 다른 Collider2D 객체와 충돌할 때 호출됩니다.
+    - 충돌하는 객체가 Player인지 확인합니다. 
+    - 만약 Player라면, AttackCharacter() 메서드를 호출하여 Player를 공격하고,
+    - Player.TakeDamage() 메서드를 호출하여 Player에게 데미지를 입힙니다
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>EnemyBullet.cs</summary>
+
+```cs
+using UnityEngine;
+
+public class EnemyBullet : Bullet
+{ 
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        Player player = collision.GetComponentInParent<Player>();
+        if (player != null)
+        {
+            AttackCharacter();
+            player.TakeDamage();
+        }
+    }
+}
+
+```
+</details>
