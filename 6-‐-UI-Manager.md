@@ -166,3 +166,48 @@ public class StartGameBtn : MonoBehaviour
 
 ```
 </details>
+
+---
+
+# ✔️ RetryBtn
+**🎇 Managed by 문현우**
+
+- 게임을 다시 시작하는 버튼을 관리하는 기능을 담당합니다. 
+
+## 📜 Code Summary
+
+<details>
+
+  - RetryGame()
+    - 먼저 AudioManager 클래스의 PlaySfx() 메서드를 호출하여 "Select" 사운드 효과를 재생합니다
+    - GameManager 클래스의 StartGame() 메서드를 호출하여 게임을 다시 시작합니다.
+  
+    - Time.timeScale 변수를 1로 설정하고, UIManager 클래스의 LoadScene() 메서드를 호출하여 MainScene 씬을 로드합니다.
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>RetryBtn.cs</summary>
+
+```cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RetryBtn : MonoBehaviour
+{
+    public GameObject retryBtn;
+    public void RetryGame()
+    {
+        AudioManager.instance.PlaySfx(AudioManager.Sfx.Select);
+        GameManager.Instance.StartGame();
+        Time.timeScale = 1f;
+        UIManager.instance.LoadScene("MainScene");
+    }
+}
+
+
+```
+</details>
+
