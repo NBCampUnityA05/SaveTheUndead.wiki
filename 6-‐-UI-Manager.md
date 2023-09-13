@@ -55,3 +55,61 @@ public class UIManager : MonoBehaviour
 
 ```
 </details>
+
+---
+
+# ✔️ CharacterInfoBtn
+**🎇 Managed by 문현우**
+
+- 캐릭터 정보 버튼을 관리하는 기능을 담당합니다.
+
+## 📜 Code Summary
+
+<details>
+
+  - OnClickedCharacterInfoBtn(int characterIndex)
+    - 캐릭터 정보 버튼이 클릭되었을 때 호출되는 메서드입니다.
+    - 다른 모든 캐릭터 정보 버튼을 비활성화하고, 선택한 캐릭터 정보 버튼을 활성화합니다.
+    - StartGameBtn 클래스의 ReceiveCharacterIndex() 메서드를 호출하여 선택한 캐릭터의 인덱스를 전달합니다.
+  
+  - DeactivateAllCharacterInfos()
+    - characterInfos 배열에 있는 모든 GameObject를 비활성화합니다.
+  
+</details>
+
+## 💻 Code
+<details>
+<summary>CharacterInfoBtn.cs</summary>
+
+```cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CharacterInfoBtn : MonoBehaviour
+{
+    public GameObject[] characterInfos;
+
+    public void OnClickedCharacterInfoBtn(int characterIndex)
+    {
+        DeactivateAllCharacterInfos();
+        AudioManager.instance.PlaySfx(AudioManager.Sfx.Select);
+        StartGameBtn startGameBtn = FindObjectOfType<StartGameBtn>();
+        if (startGameBtn != null)
+        {
+            startGameBtn.ReceiveCharacterIndex(characterIndex);
+        }
+        UIManager.instance.SetGameObjectActive(characterInfos[characterIndex], true);
+    }
+
+    void DeactivateAllCharacterInfos()
+    {
+        foreach (GameObject characterInfo in characterInfos)
+        {
+            UIManager.instance.SetGameObjectActive(characterInfo, false);
+        }
+    }
+}
+
+```
+</details>
