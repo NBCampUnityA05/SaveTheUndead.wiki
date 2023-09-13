@@ -10,7 +10,7 @@
   - Awake() 
     - 인스턴스 변수를 BulletManager 개체로 초기화합니다.
   
-- ShotBullet():
+- ShotBullet()
   - 지정된 유형과 속도로 탄환을 발사하는 메서드입니다. 
   - Prefabs 배열에서 지정된 spawnPos위치와 지정된 Quaternion회전으로 게임오브젝트를 인스턴스화합니다. 
   - 탄환의 속도를 지정된 속도로 설정합니다. 
